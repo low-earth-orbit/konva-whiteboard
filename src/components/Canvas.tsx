@@ -577,7 +577,12 @@ export default function Canvas() {
         onMousemove={handleMouseMove}
         onMouseup={handleMouseUp}
         onMouseLeave={() => {
-          if (isInProgress && selectedTool === "eraser") commitErasing();
+          if (
+            isInProgress &&
+            (selectedTool === "pen" || selectedTool === "eraser")
+          ) {
+            handleMouseUp();
+          }
         }}
         onTouchStart={handleMouseDown}
         draggable={selectedTool === "select" && !selectedObjectId}
